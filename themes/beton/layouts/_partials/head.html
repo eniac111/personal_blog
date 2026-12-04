@@ -29,10 +29,21 @@
   {{- $description = trim $description "\n\r\t " }}
   <meta name="description" content="{{ $description }}">
 
-  {{/* OG image: first image in the page bundle, nothing otherwise */}}
+  {{/* OG image: front matter "image", else the first image in the page bundle,
+       else the site default (params.ogimage). Without a fallback, Facebook
+       picks an arbitrary image from the page, e.g. a sidebar banner. */}}
   {{- $ogImage := "" }}
+  {{- $ogRes := false }}
   {{- if .IsPage }}
-    {{- with .Resources.ByType "image" }}{{ $ogImage = (index . 0).Permalink }}{{ end }}
+    {{- with .Params.image }}
+      {{- with $.Resources.GetMatch . }}{{ $ogRes = . }}{{ else }}{{ $ogImage = . | absURL }}{{ end }}
+    {{- else }}
+      {{- with .Resources.ByType "image" }}{{ $ogRes = index . 0 }}{{ end }}
+    {{- end }}
+  {{- end }}
+  {{- with $ogRes }}{{ $ogImage = .Permalink }}{{ end }}
+  {{- if not $ogImage }}
+    {{- with .Site.Params.ogimage }}{{ $ogImage = . | absURL }}{{ end }}
   {{- end }}
 
   <meta property="og:site_name" content="{{ .Site.Title }}">
@@ -46,6 +57,10 @@
   <meta property="og:type" content="website">
   {{- end }}
   {{- with $ogImage }}<meta property="og:image" content="{{ . }}">{{ end }}
+  {{- with $ogRes }}{{ if ne .MediaType.SubType "svg" }}
+  <meta property="og:image:width" content="{{ .Width }}">
+  <meta property="og:image:height" content="{{ .Height }}">
+  {{- end }}{{ end }}
 
   <meta name="twitter:card" content="{{ if $ogImage }}summary_large_image{{ else }}summary{{ end }}">
   <meta name="twitter:title" content="{{ .Title | default .Site.Title }}">

@@ -27,6 +27,10 @@ preserveTaxonomyNames = true
     # Seo defaul Description
     description = "Just another personal blog about system administration and stuff"
 
+    # Default image for social shares (Open Graph / Twitter), used by pages
+    # that have no image of their own. Path is relative to static/.
+    ogimage = "og-default.jpg"
+
 [[params.blogroll]]
   name = "Krokodil"
   url  = "https://vasil.ludost.net/blog/"
