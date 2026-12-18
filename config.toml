@@ -62,6 +62,11 @@ preserveTaxonomyNames = true
 #   alt = "Example"
 
 [[params.banners]]
+  img = "banners/own-your-phone.png"
+  url = "https://www.ownyourphone.org/en"
+  alt = "Own Your Phone"
+
+[[params.banners]]
   img = "banners/blog-end-of-10-green-optimized.png"
   url = "https://endof10.org/"
   alt = "End of 10"
