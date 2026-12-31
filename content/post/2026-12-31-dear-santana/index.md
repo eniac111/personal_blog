@@ -7,7 +7,6 @@ tags:
   - "Music"
   - "Humor"
   - "Christmas"
-draft: true
 categories:
   - "Fun"
 ---
